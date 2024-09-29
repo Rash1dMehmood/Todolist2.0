@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Todolist2.0</string>
+    <string name="addTaskb">Add Task</string>
+    <string name="mainMenuText">To do list: Keep track of your all Task</string>
+    <string name="cardText">Name</string>
+    <string name="editCardB">Edit</string>
+</resources>
