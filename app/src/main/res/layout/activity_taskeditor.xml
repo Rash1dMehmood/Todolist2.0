@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".taskEditor">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:padding="10dp">
+
+        <EditText
+            android:id="@+id/taskEdit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="20dp"
+            android:hint="Task"
+            android:textSize="20dp" />
+
+        <TextView
+            android:id="@+id/fromtv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/taskEdit"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="20dp"
+            android:text="From:" />
+
+        <EditText
+            android:id="@+id/fromet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/fromtv"
+            android:layout_marginLeft="20dp"
+            android:hint="0:00 AM"
+            android:inputType="time" />
+
+        <TextView
+            android:id="@+id/totv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/taskEdit"
+            android:layout_alignParentRight="true"
+            android:layout_marginTop="20dp"
+            android:layout_marginRight="20dp"
+            android:paddingStart="10dp"
+            android:text="To:" />
+
+        <EditText
+            android:id="@+id/toet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/totv"
+            android:layout_alignParentRight="true"
+            android:layout_marginRight="20dp"
+            android:hint="0:00 AM"
+            android:inputType="time"
+            android:paddingStart="10dp" />
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/btn2"
+            android:text="Add"
+            android:onClick="saveData"
+            android:layout_marginBottom="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"/>
+    </RelativeLayout>
+</RelativeLayout>

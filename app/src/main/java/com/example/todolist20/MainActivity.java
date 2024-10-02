@@ -30,11 +30,11 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         addButton = findViewById(R.id.addB);
         Llayout = findViewById(R.id.container);
-        buildDialog();
+        //buildDialog();
         addButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                dialogB.show();
+                //dialogB.show();
             }
         });
     }

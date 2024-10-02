@@ -1,0 +1,37 @@
+package com.example.todolist20;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class taskEditor extends AppCompatActivity {
+    TextView taskTV;
+    EditText fromET;
+    EditText toET;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_taskeditor);
+        taskTV = findViewById(R.id.taskEdit);
+        fromET = findViewById(R.id.fromet);
+        toET = findViewById(R.id.toet);
+        String taskData = taskTV.getText().toString();
+        String fromData = fromET.getText().toString();
+        String toData = toET.getText().toString();
+
+
+    }
+
+    public void saveData(View view) {
+
+    }
+}
