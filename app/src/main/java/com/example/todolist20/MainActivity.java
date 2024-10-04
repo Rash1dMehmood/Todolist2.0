@@ -33,13 +33,12 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         addButton = findViewById(R.id.addB);
         Llayout = findViewById(R.id.container);
+        Intent sendIntent = new Intent( this,taskEditor.class);
         //buildDialog();
         addButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent sendIntent = new Intent(this, taskEditor.class);
                 startActivityForResult(sendIntent, 1);
-
             }
         });
     }
@@ -98,5 +97,6 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        
     }
 }
