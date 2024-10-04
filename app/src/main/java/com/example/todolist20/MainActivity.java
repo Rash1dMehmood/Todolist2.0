@@ -1,6 +1,9 @@
 package com.example.todolist20;
 
+import android.content.Intent;
 import android.os.Bundle;
+
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AlertDialog;
 import android.content.DialogInterface;
@@ -34,7 +37,9 @@ public class MainActivity extends AppCompatActivity {
         addButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                //dialogB.show();
+                Intent sendIntent = new Intent(this, taskEditor.class);
+                startActivityForResult(sendIntent, 1);
+
             }
         });
     }
@@ -88,5 +93,10 @@ public class MainActivity extends AppCompatActivity {
             }
         });
         Llayout.addView(view);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
     }
 }

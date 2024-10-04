@@ -1,5 +1,6 @@
 package com.example.todolist20;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
@@ -24,14 +25,16 @@ public class taskEditor extends AppCompatActivity {
         taskTV = findViewById(R.id.taskEdit);
         fromET = findViewById(R.id.fromet);
         toET = findViewById(R.id.toet);
-        String taskData = taskTV.getText().toString();
-        String fromData = fromET.getText().toString();
-        String toData = toET.getText().toString();
 
 
     }
 
     public void saveData(View view) {
+        Intent sendIntent = new Intent(this, taskEditor.class);
+        sendIntent.putExtra("taskData",taskTV.getText().toString());
+        sendIntent.putExtra("fromData",fromET.getText().toString());
+        sendIntent.putExtra("toData",toET.getText().toString());
 
+        startActivity(sendIntent);
     }
 }
