@@ -21,7 +21,7 @@
                 android:id="@+id/cLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/cardbgpic1">
+                android:background="@drawable/cardbgpic3">
 
                 <TextView
                     android:id="@+id/name"

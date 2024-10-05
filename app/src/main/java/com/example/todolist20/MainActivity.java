@@ -23,6 +23,7 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -80,12 +81,12 @@ public class MainActivity extends AppCompatActivity {
 
         ConstraintLayout cardbg = view.findViewById(R.id.cLayout);
         if(bgNo == 1)
-            cardbg.setBackground(Drawable.createFromPath("@drawable/cardbgpic1"));
+            cardbg.setBackground(ContextCompat.getDrawable(getApplicationContext(),R.drawable.cardbgpic1));
         else if(bgNo == 2)
-            cardbg.setBackground(Drawable.createFromPath("@drawable/cardbgpic2"));
+            cardbg.setBackground(ContextCompat.getDrawable(getApplicationContext(),R.drawable.cardbgpic2));
         else if(bgNo == 3)
-            cardbg.setBackground(Drawable.createFromPath("@drawable/cardbgpic3"));
-        
+            cardbg.setBackground(ContextCompat.getDrawable(getApplicationContext(),R.drawable.cardbgpic3));
+
         TextView nameView = view.findViewById(R.id.name);
         TextView fromTime = view.findViewById(R.id.fromtextClock);
         TextView toTIme = view.findViewById(R.id.totextClock);
