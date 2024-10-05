@@ -16,6 +16,7 @@ public class taskEditor extends AppCompatActivity {
     TextView taskTV;
     EditText fromET;
     EditText toET;
+    static String Data1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,13 +26,14 @@ public class taskEditor extends AppCompatActivity {
         taskTV = findViewById(R.id.taskEdit);
         fromET = findViewById(R.id.fromet);
         toET = findViewById(R.id.toet);
+        Data1 = "taskData";
 
 
     }
 
     public void saveData(View view) {
         Intent sendIntent = new Intent(this, taskEditor.class);
-        sendIntent.putExtra("taskData",taskTV.getText().toString());
+        sendIntent.putExtra(Data1,taskTV.getText().toString());
         sendIntent.putExtra("fromData",fromET.getText().toString());
         sendIntent.putExtra("toData",toET.getText().toString());
 
