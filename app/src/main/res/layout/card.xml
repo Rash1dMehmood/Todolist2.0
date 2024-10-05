@@ -18,10 +18,10 @@
             >
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/relativeLayout"
+                android:id="@+id/cLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/cardbgpic">
+                android:background="@drawable/cardbgpic1">
 
                 <TextView
                     android:id="@+id/name"
