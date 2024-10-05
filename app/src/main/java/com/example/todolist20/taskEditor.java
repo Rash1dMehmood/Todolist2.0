@@ -36,7 +36,7 @@ public class taskEditor extends AppCompatActivity {
         sendIntent.putExtra(Data1,taskTV.getText().toString());
         sendIntent.putExtra("fromData",fromET.getText().toString());
         sendIntent.putExtra("toData",toET.getText().toString());
-
-        startActivity(sendIntent);
+        setResult(RESULT_OK, sendIntent);
+        finish();
     }
 }
