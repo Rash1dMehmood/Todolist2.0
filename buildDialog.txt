@@ -1,0 +1,28 @@
+private void buildDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        View view = getLayoutInflater().inflate(R.layout.dialog, null);
+        EditText name = view.findViewById(R.id.nameEdit);
+        final String[] text = new String[1];
+        Toast toast = Toast.makeText(this, "no text inserted in the dialog task", Toast.LENGTH_LONG);
+        builder.setView(view);
+        builder.setTitle("Enter your task")
+                .setPositiveButton("Save", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        if (name != null) {
+                            text[0] = String.valueOf(name.getText()); // or simply text = String.valueOf(name.getText());
+                        } else {
+                            toast.show();
+                        }
+                        addCard(text[0]);
+                    }
+                })
+                .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+
+                    }
+                });
+        dialogB = builder.create();
+
+    }

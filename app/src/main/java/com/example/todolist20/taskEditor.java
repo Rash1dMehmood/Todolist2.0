@@ -16,7 +16,7 @@ public class taskEditor extends AppCompatActivity {
     TextView taskTV;
     EditText fromET;
     EditText toET;
-    static String Data1;
+    public static final String Data1 = "taskData";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,7 +26,7 @@ public class taskEditor extends AppCompatActivity {
         taskTV = findViewById(R.id.taskEdit);
         fromET = findViewById(R.id.fromet);
         toET = findViewById(R.id.toet);
-        Data1 = "taskData";
+
 
 
     }
