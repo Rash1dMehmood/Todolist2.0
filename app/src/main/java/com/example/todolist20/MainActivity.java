@@ -1,5 +1,6 @@
 package com.example.todolist20;
 
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
@@ -27,15 +28,27 @@ import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.widget.ListViewAutoScrollHelper;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
 
 
 public class MainActivity extends AppCompatActivity {
     Button addButton;
     LinearLayout Llayout;
     public static final String sData1 = "taskData";
-    public static final String sData2= "fromData";
+    public static final String sData2 = "fromData";
     public static final String sData3 = "toData";
-    public int bgNo = 0 ;
+    public int bgNo = 0;
+    static ArrayList<String> taskList;
+    static ArrayList<String> fromList;
+    static ArrayList<String> toList;
+    static Context cntxt;
 
     ActivityResultLauncher<Intent> startForResult = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<ActivityResult>() {
         @Override
@@ -55,6 +68,9 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        taskList = new ArrayList<>();
+        fromList = new ArrayList<>();
+        toList = new ArrayList<>();
         addButton = findViewById(R.id.addB);
         Llayout = findViewById(R.id.container);
         addButton.setOnClickListener(new View.OnClickListener() {
@@ -67,12 +83,17 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    private void addCard(String text,String from, String to) {
+    private void addCard(String text, String from, String to) {
         if (text == null || text.isEmpty()) {
             Toast.makeText(this, "no text of the created task", Toast.LENGTH_LONG).show();
             return;
         }
-        if(bgNo == 0 || bgNo == 3)
+
+        taskList.add(text);
+        fromList.add(from);
+        toList.add(to);
+
+        if (bgNo == 0 || bgNo == 3)
             bgNo = 1;
         else
             bgNo++;
@@ -80,12 +101,12 @@ public class MainActivity extends AppCompatActivity {
         View view = getLayoutInflater().inflate(R.layout.card, null);
 
         ConstraintLayout cardbg = view.findViewById(R.id.cLayout);
-        if(bgNo == 1)
-            cardbg.setBackground(ContextCompat.getDrawable(getApplicationContext(),R.drawable.cardbgpic1));
-        else if(bgNo == 2)
-            cardbg.setBackground(ContextCompat.getDrawable(getApplicationContext(),R.drawable.cardbgpic2));
-        else if(bgNo == 3)
-            cardbg.setBackground(ContextCompat.getDrawable(getApplicationContext(),R.drawable.cardbgpic3));
+        if (bgNo == 1)
+            cardbg.setBackground(ContextCompat.getDrawable(getApplicationContext(), R.drawable.cardbgpic1));
+        else if (bgNo == 2)
+            cardbg.setBackground(ContextCompat.getDrawable(getApplicationContext(), R.drawable.cardbgpic2));
+        else if (bgNo == 3)
+            cardbg.setBackground(ContextCompat.getDrawable(getApplicationContext(), R.drawable.cardbgpic3));
 
         TextView nameView = view.findViewById(R.id.name);
         TextView fromTime = view.findViewById(R.id.fromtextClock);
@@ -99,9 +120,9 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent sendIntent = new Intent(MainActivity.this, taskEditor.class);
-                sendIntent.putExtra(sData1,nameView.getText().toString());
-                sendIntent.putExtra(sData2,fromTime.getText().toString());
-                sendIntent.putExtra(sData3,toTIme.getText().toString());
+                sendIntent.putExtra(sData1, nameView.getText().toString());
+                sendIntent.putExtra(sData2, fromTime.getText().toString());
+                sendIntent.putExtra(sData3, toTIme.getText().toString());
                 Llayout.removeView(view);
                 startForResult.launch(sendIntent);
             }
@@ -109,4 +130,63 @@ public class MainActivity extends AppCompatActivity {
         Llayout.addView(view);
     }
 
-}
+    public void loadContent() {
+        File path = getApplicationContext().getFilesDir();
+
+        File readTaskl = new File(path, "tasklist.txt");
+        File readFroml = new File(path, "tasklist.txt");
+        File readtoL = new File(path, "tasklist.txt");
+        byte[] contentTask = new byte[(int) readTaskl.length()];
+        byte[] contentFrom = new byte[(int) readTaskl.length()];
+        byte[] contentTo = new byte[(int) readTaskl.length()];
+
+        FileInputStream stream = null;
+        try {
+            stream = new FileInputStream(readTaskl);
+            stream.read(contentTask);
+            String t = new String(contentTask);
+            t = t.substring(1,t.length()-1);
+            taskList = new ArrayList<>(Arrays.asList(t.split(", ")));
+
+            stream = new FileInputStream(readFroml);
+            stream.read(contentFrom);
+            t = new String(contentFrom);
+            t = t.substring(1,t.length()-1);
+            fromList = new ArrayList<>(Arrays.asList(t.split(", ")));
+
+            stream = new FileInputStream(readtoL);
+            stream.read(contentTo);
+            t = new String(contentTo);
+            t = t.substring(1,t.length()-1);
+            toList = new ArrayList<>(Arrays.asList(t.split(", ")));
+
+            int size = taskList.size();
+            for(int a=0;a<size;a++)
+            {
+                addCard(taskList.get(a),fromList.get(a),toList.get(a));
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+        @Override
+        protected void onDestroy () {
+
+            File path = getApplicationContext().getFilesDir();
+            try {
+                FileOutputStream writer ;
+                writer = new FileOutputStream(new File(path, "tasklist.txt"));
+                writer.write(taskList.toString().getBytes());
+                writer = new FileOutputStream(new File(path, "fromlist.txt"));
+                writer.write(fromList.toString().getBytes());
+                writer = new FileOutputStream(new File(path, "tolist.txt"));
+                writer.write(toList.toString().getBytes());
+                writer.close();
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+            super.onDestroy();
+        }
+    }
