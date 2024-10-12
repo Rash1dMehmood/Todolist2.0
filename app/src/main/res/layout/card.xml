@@ -30,22 +30,34 @@
                     android:layout_marginStart="25dp"
                     android:layout_marginTop="25dp"
                     android:text="@string/cardText"
-                    android:textColor="#112FBA"
+                    android:textColor="#562929"
                     android:textFontWeight="1000"
                     android:textSize="20sp"
+
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <Button
                     android:id="@+id/Ebutton"
-                    android:layout_width="wrap_content"
+                    android:layout_width="60sp"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="15dp"
                     android:layout_marginRight="15dp"
                     android:background="@drawable/btn1"
                     android:text="@string/editCardB"
-                    android:layout_marginTop="15dp"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/Dbutton"
                     app:layout_constraintTop_toTopOf="parent" />
+
+                <Button
+                    android:id="@+id/Dbutton"
+                    android:layout_width="24sp"
+                    android:layout_height="24sp"
+                    android:layout_marginRight="15dp"
+                    android:background="@drawable/baseline_clear_24"
+
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/Ebutton"
+                    app:layout_constraintBottom_toBottomOf="@id/Ebutton"/>
 
                 <TextView
                     android:id="@+id/from_Timetv"

@@ -48,8 +48,6 @@ public class MainActivity extends AppCompatActivity {
     static ArrayList<String> taskList;
     static ArrayList<String> fromList;
     static ArrayList<String> toList;
-    static ArrayList<Integer> cardList;
-    static Context cntxt;
 
     ActivityResultLauncher<Intent> startForResult = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<ActivityResult>() {
         @Override
@@ -59,6 +57,9 @@ public class MainActivity extends AppCompatActivity {
                     addCard(o.getData().getStringExtra(taskEditor.Data1),
                             o.getData().getStringExtra(taskEditor.Data2),
                             o.getData().getStringExtra(taskEditor.Data3));
+                    taskList.add(o.getData().getStringExtra(taskEditor.Data1));
+                    fromList.add(o.getData().getStringExtra(taskEditor.Data2));
+                    toList.add(o.getData().getStringExtra(taskEditor.Data3));
 
                 }
             }
@@ -72,7 +73,6 @@ public class MainActivity extends AppCompatActivity {
         taskList = new ArrayList<>();
         fromList = new ArrayList<>();
         toList = new ArrayList<>();
-        cardList = new ArrayList<>();
         addButton = findViewById(R.id.addB);
         Llayout = findViewById(R.id.container);
         loadContent();
@@ -99,7 +99,6 @@ public class MainActivity extends AppCompatActivity {
             bgNo++;
 
         View view = getLayoutInflater().inflate(R.layout.card, null);
-        cardList.add(view.getId());
 
         ConstraintLayout cardbg = view.findViewById(R.id.cLayout);
         if (bgNo == 1)
@@ -112,25 +111,47 @@ public class MainActivity extends AppCompatActivity {
         TextView nameView = view.findViewById(R.id.name);
         TextView fromTime = view.findViewById(R.id.fromtextClock);
         TextView toTIme = view.findViewById(R.id.totextClock);
-        Button delete = view.findViewById(R.id.Ebutton);
+        Button edit = view.findViewById(R.id.Ebutton);
+        Button delete = view.findViewById(R.id.Dbutton);
         nameView.setText(text);
         fromTime.setText(from);
         toTIme.setText(to);
 
-        delete.setOnClickListener(new View.OnClickListener() {
+        edit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent sendIntent = new Intent(MainActivity.this, taskEditor.class);
                 sendIntent.putExtra(sData1, nameView.getText().toString());
                 sendIntent.putExtra(sData2, fromTime.getText().toString());
                 sendIntent.putExtra(sData3, toTIme.getText().toString());
+                deleteData(nameView.getText().toString());
                 Llayout.removeView(view);
                 startForResult.launch(sendIntent);
+            }
+        });
+
+        delete.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                deleteData(nameView.getText().toString());
+                Llayout.removeView(view);
             }
         });
         Llayout.addView(view);
     }
 
+    public void deleteData(String s)
+    {
+        for(int a=0;a<taskList.size();a++)
+        {
+            if(taskList.get(a)== s)
+            {
+                taskList.remove(a);
+                fromList.remove(a);
+                toList.remove(a);
+            }
+        }
+    }
     public void loadContent() {
         File path = getApplicationContext().getFilesDir();
 
@@ -138,8 +159,8 @@ public class MainActivity extends AppCompatActivity {
         File readFroml = new File(path, "fromlist.txt");
         File readtoL = new File(path, "tolist.txt");
         byte[] contentTask = new byte[(int) readTaskl.length()];
-        byte[] contentFrom = new byte[(int) readTaskl.length()];
-        byte[] contentTo = new byte[(int) readTaskl.length()];
+        byte[] contentFrom = new byte[(int) readFroml.length()];
+        byte[] contentTo = new byte[(int) readtoL.length()];
 
         FileInputStream stream = null;
         try {
@@ -147,28 +168,27 @@ public class MainActivity extends AppCompatActivity {
             stream.read(contentTask);
             String t = new String(contentTask);
             t = t.substring(1, t.length() - 1);
+            //Toast.makeText(this,t, Toast.LENGTH_LONG).show();
             taskList = new ArrayList<>(Arrays.asList(t.split(", ")));
 
             stream = new FileInputStream(readFroml);
             stream.read(contentFrom);
             t = new String(contentFrom);
             t = t.substring(1, t.length() - 1);
+            //Toast.makeText(this,t, Toast.LENGTH_LONG).show();
             fromList = new ArrayList<>(Arrays.asList(t.split(", ")));
 
             stream = new FileInputStream(readtoL);
             stream.read(contentTo);
             t = new String(contentTo);
             t = t.substring(1, t.length() - 1);
+            //Toast.makeText(this,t, Toast.LENGTH_LONG).show();
             toList = new ArrayList<>(Arrays.asList(t.split(", ")));
 
             int size = taskList.size();
             for (int a = 0; a < size; a++) {
                 addCard(taskList.get(a), fromList.get(a), toList.get(a));
             }
-            taskList.clear();
-            fromList.clear();
-            toList.clear();
-
 
 
         } catch (Exception e) {
@@ -178,19 +198,6 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
-        int size = cardList.size();
-        View card;
-        for (int a = 0; a < size; a++) {
-            if (Llayout.findViewById(cardList.get(a)) != null) {
-                card = Llayout.findViewById(cardList.get(a));
-                TextView nameView = card.findViewById(R.id.name);
-                TextView fromTime = card.findViewById(R.id.fromtextClock);
-                TextView toTIme = card.findViewById(R.id.totextClock);
-                taskList.add(nameView.getText().toString());
-                fromList.add(fromTime.getText().toString());
-                toList.add(toTIme.getText().toString());
-            }
-        }
 
         File path = getApplicationContext().getFilesDir();
         try {

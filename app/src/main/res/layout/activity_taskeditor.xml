@@ -4,8 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".taskEditor"
-    android:background="@drawable/cardbg">
+    tools:context=".taskEditor">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -31,12 +30,13 @@
             android:layout_marginTop="20dp"
             android:text="From:" />
 
-        <EditText
+        <TextView
             android:id="@+id/fromet"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/fromtv"
             android:layout_marginLeft="20dp"
+            android:textSize="25dp"
             android:hint="0:00 AM"
             android:inputType="time" />
 
@@ -51,16 +51,18 @@
             android:paddingStart="10dp"
             android:text="To:" />
 
-        <EditText
+        <TextView
             android:id="@+id/toet"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/totv"
             android:layout_alignParentRight="true"
             android:layout_marginRight="20dp"
+            android:height="10dp"
             android:hint="0:00 AM"
             android:inputType="time"
-            android:paddingStart="10dp" />
+            android:paddingStart="10dp"
+            android:textSize="25dp" />
 
         <Button
             android:layout_width="wrap_content"
