@@ -48,6 +48,7 @@ public class MainActivity extends AppCompatActivity {
     static ArrayList<String> taskList;
     static ArrayList<String> fromList;
     static ArrayList<String> toList;
+    static ArrayList<Integer> cardList;
     static Context cntxt;
 
     ActivityResultLauncher<Intent> startForResult = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), new ActivityResultCallback<ActivityResult>() {
@@ -71,8 +72,10 @@ public class MainActivity extends AppCompatActivity {
         taskList = new ArrayList<>();
         fromList = new ArrayList<>();
         toList = new ArrayList<>();
+        cardList = new ArrayList<>();
         addButton = findViewById(R.id.addB);
         Llayout = findViewById(R.id.container);
+        loadContent();
         addButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -89,9 +92,6 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        taskList.add(text);
-        fromList.add(from);
-        toList.add(to);
 
         if (bgNo == 0 || bgNo == 3)
             bgNo = 1;
@@ -99,6 +99,7 @@ public class MainActivity extends AppCompatActivity {
             bgNo++;
 
         View view = getLayoutInflater().inflate(R.layout.card, null);
+        cardList.add(view.getId());
 
         ConstraintLayout cardbg = view.findViewById(R.id.cLayout);
         if (bgNo == 1)
@@ -134,8 +135,8 @@ public class MainActivity extends AppCompatActivity {
         File path = getApplicationContext().getFilesDir();
 
         File readTaskl = new File(path, "tasklist.txt");
-        File readFroml = new File(path, "tasklist.txt");
-        File readtoL = new File(path, "tasklist.txt");
+        File readFroml = new File(path, "fromlist.txt");
+        File readtoL = new File(path, "tolist.txt");
         byte[] contentTask = new byte[(int) readTaskl.length()];
         byte[] contentFrom = new byte[(int) readTaskl.length()];
         byte[] contentTo = new byte[(int) readTaskl.length()];
@@ -145,48 +146,67 @@ public class MainActivity extends AppCompatActivity {
             stream = new FileInputStream(readTaskl);
             stream.read(contentTask);
             String t = new String(contentTask);
-            t = t.substring(1,t.length()-1);
+            t = t.substring(1, t.length() - 1);
             taskList = new ArrayList<>(Arrays.asList(t.split(", ")));
 
             stream = new FileInputStream(readFroml);
             stream.read(contentFrom);
             t = new String(contentFrom);
-            t = t.substring(1,t.length()-1);
+            t = t.substring(1, t.length() - 1);
             fromList = new ArrayList<>(Arrays.asList(t.split(", ")));
 
             stream = new FileInputStream(readtoL);
             stream.read(contentTo);
             t = new String(contentTo);
-            t = t.substring(1,t.length()-1);
+            t = t.substring(1, t.length() - 1);
             toList = new ArrayList<>(Arrays.asList(t.split(", ")));
 
             int size = taskList.size();
-            for(int a=0;a<size;a++)
-            {
-                addCard(taskList.get(a),fromList.get(a),toList.get(a));
+            for (int a = 0; a < size; a++) {
+                addCard(taskList.get(a), fromList.get(a), toList.get(a));
             }
+            taskList.clear();
+            fromList.clear();
+            toList.clear();
+
+
 
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-        @Override
-        protected void onDestroy () {
-
-            File path = getApplicationContext().getFilesDir();
-            try {
-                FileOutputStream writer ;
-                writer = new FileOutputStream(new File(path, "tasklist.txt"));
-                writer.write(taskList.toString().getBytes());
-                writer = new FileOutputStream(new File(path, "fromlist.txt"));
-                writer.write(fromList.toString().getBytes());
-                writer = new FileOutputStream(new File(path, "tolist.txt"));
-                writer.write(toList.toString().getBytes());
-                writer.close();
-            } catch (Exception e) {
-                throw new RuntimeException(e);
+    @Override
+    protected void onDestroy() {
+        int size = cardList.size();
+        View card;
+        for (int a = 0; a < size; a++) {
+            if (Llayout.findViewById(cardList.get(a)) != null) {
+                card = Llayout.findViewById(cardList.get(a));
+                TextView nameView = card.findViewById(R.id.name);
+                TextView fromTime = card.findViewById(R.id.fromtextClock);
+                TextView toTIme = card.findViewById(R.id.totextClock);
+                taskList.add(nameView.getText().toString());
+                fromList.add(fromTime.getText().toString());
+                toList.add(toTIme.getText().toString());
             }
-            super.onDestroy();
         }
+
+        File path = getApplicationContext().getFilesDir();
+        try {
+            FileOutputStream writer;
+            writer = new FileOutputStream(new File(path, "tasklist.txt"));
+            writer.write(taskList.toString().getBytes());
+            writer.close();
+            writer = new FileOutputStream(new File(path, "fromlist.txt"));
+            writer.write(fromList.toString().getBytes());
+            writer.close();
+            writer = new FileOutputStream(new File(path, "tolist.txt"));
+            writer.write(toList.toString().getBytes());
+            writer.close();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        super.onDestroy();
     }
+}
